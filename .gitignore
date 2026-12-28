@@ -1,0 +1,4 @@
+node_modules/
+.pnpm-store/
+*.zip
+.DS_Store

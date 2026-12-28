@@ -1,0 +1,30 @@
+name: Module checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        php: ['8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Check module and package
+        run: |
+          set -euo pipefail
+          find . -name '*.php' -print0 | xargs -0 -n1 php -l
+          for test in tests/*.php; do php "$test"; done
+          node --test drag-release.test.js
+          python3 package.py > /tmp/first
+          python3 package.py > /tmp/second
+          cmp /tmp/first /tmp/second
+          sha256sum -c /tmp/second
+          git diff --exit-code

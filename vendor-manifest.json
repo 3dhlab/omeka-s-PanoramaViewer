@@ -1,0 +1,57 @@
+{
+  "local_only": true,
+  "packages": {
+    "private": true,
+    "name": "omeka-panorama-viewer",
+    "version": "0.1.1-beta.1",
+    "type": "module",
+    "license": "MIT",
+    "dependencies": {
+      "@photo-sphere-viewer/core": "5.15.1",
+      "@photo-sphere-viewer/equirectangular-video-adapter": "5.15.1",
+      "@photo-sphere-viewer/video-plugin": "5.15.1",
+      "three": "0.185.1"
+    },
+    "devDependencies": {
+      "esbuild": "0.25.12"
+    }
+  },
+  "assets": [
+    {
+      "file": "@photo-sphere-viewer-core-LICENSE.txt",
+      "sha256": "77aa2ccdd22d14998e9982210b48938a34be2806ad624ef04fe6b6424f5df14d",
+      "bytes": 1125
+    },
+    {
+      "file": "@photo-sphere-viewer-equirectangular-video-adapter-LICENSE.txt",
+      "sha256": "77aa2ccdd22d14998e9982210b48938a34be2806ad624ef04fe6b6424f5df14d",
+      "bytes": 1125
+    },
+    {
+      "file": "@photo-sphere-viewer-video-plugin-LICENSE.txt",
+      "sha256": "77aa2ccdd22d14998e9982210b48938a34be2806ad624ef04fe6b6424f5df14d",
+      "bytes": 1125
+    },
+    {
+      "file": "esbuild-LICENSE.txt",
+      "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681",
+      "bytes": 1069
+    },
+    {
+      "file": "three-LICENSE.txt",
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "bytes": 1081
+    },
+    {
+      "file": "viewer.css",
+      "sha256": "872328660d2684d93e0927dfc2e67939774d02fe06b9ea7b5a390ebe359ae799",
+      "bytes": 12677
+    },
+    {
+      "file": "viewer.js",
+      "sha256": "a8153144d102442e4ff1553c337a7464fb68e2717599f662892cfca1a1f3a28b",
+      "bytes": 662011
+    }
+  ],
+  "interaction_revision": "2026-10-09: pointer capture, lost-release recovery, no movement inertia"
+}

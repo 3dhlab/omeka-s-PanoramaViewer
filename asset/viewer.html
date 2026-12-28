@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>360° viewer</title><link rel="stylesheet" href="vendor/viewer.css"><link rel="stylesheet" href="viewer.css"></head>
+<body><main id="shell">
+<header><div><span class="eyebrow">LOOK AROUND</span><h1>360° panorama</h1></div><div class="switch" role="group" aria-label="Viewing mode"><button id="photo" aria-pressed="true">Photo</button><button id="video" aria-pressed="false">Video</button></div></header>
+<div id="viewport" tabindex="0" aria-label="Panorama: drag to look around, scroll to zoom, or use arrow keys"><div id="sphere"></div><p id="status" role="status">Loading panorama…</p></div>
+<footer><p id="caption"></p><div class="tools"><button id="reset">Reset view</button><button id="fullscreen">Full screen</button><a id="download" download>Download</a></div><p class="hint">Drag to look around · Scroll to zoom · Arrow keys to turn</p></footer>
+</main><script type="module" src="vendor/viewer.js?v=0.1.1-beta.1"></script></body></html>
