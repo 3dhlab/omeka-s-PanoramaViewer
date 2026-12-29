@@ -15,7 +15,7 @@ name = "PanoramaViewer"
 version = next(line.split('"')[1] for line in (root/'config/module.ini').read_text().splitlines() if line.startswith('version = '))
 target = root/(name+'-'+version+'.zip')
 with zipfile.ZipFile(target, 'w') as archive:
-    for key in ['Module.php','config','src','asset','vendor-manifest.json','LICENSE','README.md','CHANGELOG.md']:
+    for key in ['Module.php','config','src','asset','vendor-manifest.json','LICENSE','README.md','CHANGELOG.md','docs/guide.md','SECURITY.md','CONTRIBUTING.md']:
         entry = root/key
         for f in sorted(entry.rglob('*')) if entry.is_dir() else [entry]:
             if f.is_symlink() or not f.exists():
