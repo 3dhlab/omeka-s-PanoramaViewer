@@ -21,10 +21,10 @@ jobs:
         run: |
           set -euo pipefail
           find . -name '*.php' -print0 | xargs -0 -n1 php -l
-          for test in tests/*.php; do php "$test"; done
-          node --test drag-release.test.js
-          python3 package.py > /tmp/first
-          python3 package.py > /tmp/second
+          for test in tools/tests/*.php; do php "$test"; done
+          node --test tools/drag-release.test.js
+          python3 tools/package.py > /tmp/first
+          python3 tools/package.py > /tmp/second
           cmp /tmp/first /tmp/second
           sha256sum -c /tmp/second
           git diff --exit-code

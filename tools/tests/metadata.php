@@ -1,5 +1,5 @@
 <?php
-require dirname(__DIR__).'/src/Metadata.php';
+require dirname(__DIR__, 2).'/src/Metadata.php';
 use PanoramaViewer\Metadata;
 $v=['projection'=>'equirectangular','width'=>2048,'height'=>1024,'duration'=>4.1,'extra'=>1];
 $ok=Metadata::parse($v,'video/mp4',null);

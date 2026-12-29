@@ -2,7 +2,7 @@
 
 Describe the behavior, expected result and environment. For viewing problems include the browser and graphics support. Share only minimal synthetic examples you have the right to distribute.
 
-Use a short feature branch and a focused pull request. Run PHP syntax checks, all PHP tests in tests/ and the Node tests when present. Run python3 package.py twice and compare the checksums. Keep bundled notices and verify changed dependencies against their published packages. Test installation, upgrade and rollback in disposable Omeka before proposing a release.
+Use a short feature branch and a focused pull request. Run PHP syntax checks, all PHP tests in tools/tests/ and the Node tests when present. Run python3 tools/package.py twice and compare the checksums. Keep bundled notices and verify changed dependencies against their published packages. Test installation, upgrade and rollback in disposable Omeka before proposing a release.
 
 Do not include research media, installation configuration or local paths in a contribution.
 

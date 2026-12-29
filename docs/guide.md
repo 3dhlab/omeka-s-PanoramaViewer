@@ -1,5 +1,7 @@
 # PanoramaViewer technical guide
 
+From a source checkout, run `python3 tools/package.py` at the repository root to build the installation ZIP. The release ZIP already contains the compiled viewer.
+
 Create media using the `panorama_url` ingester. Photos must be complete 2:1 JPEGs, and their dimensions are validated from the file. For MP4 supply verified projection, width, height, duration and an optional yaw offset in radians:
 
 ```json
@@ -18,9 +20,11 @@ Create media using the `panorama_url` ingester. Photos must be complete 2:1 JPEG
 
 MP4 geometry must be confirmed during conversion; a rectangular video file alone does not prove spherical coverage. The importer uses Omeka's normal file validator. JPEG XMP remains in the stored original, but its display hints are ignored for rendering, because GoPro MAX writes an initial field of view of zero. This also makes the starting view consistent with video. The viewer receives same-origin media URLs and viewing settings in a URL fragment; assets must be from the viewer's own origin.
 
-Render one panorama media per item in the theme (`$media->render()`); its renderer collects readable panorama media attached to that item and combines the first photo and first video. Other themes can use the renderer on the media detail page. Original .360 files and auxiliary .LRV/.THM files should be preserved separately or in a source ZIP; they are not direct browser viewing files.
+## Theme integration
 
-Build from the pinned `pnpm-lock.yaml`: `pnpm install --frozen-lockfile`, then `pnpm exec esbuild viewer-source.js --bundle --format=esm --minify --outfile=asset/vendor/viewer.js`. Retain the bundled licenses and refresh `vendor-manifest.json` after a build. Node dependencies are build-time only; deploy the listed module files, not node_modules.
+Check the renderer before treating a JPEG as a flat photograph. Render one panorama media per item in the theme (`$media->render()`); its renderer collects readable panorama media attached to that item and combines the first photo and first video. Other themes can use the renderer on the media detail page. Original .360 files and auxiliary .LRV/.THM files should be preserved separately or in a source ZIP; they are not direct browser viewing files.
+
+From `tools/`, build from the pinned `pnpm-lock.yaml`: `pnpm install --frozen-lockfile`, then `pnpm exec esbuild viewer-source.js --bundle --format=esm --minify --outfile=../asset/vendor/viewer.js`. Retain the bundled licenses and refresh `config/vendor-manifest.json` after a build. Node dependencies are build-time only; deploy the listed module files, not node_modules.
 
 Broader browser/device support, native upload forms, partial panoramas, hotspot tours, spatial audio and gyro stabilization remain outside this prototype's current scope.
 
@@ -36,7 +40,7 @@ To roll back, pause writes and restore the matched database and module snapshot.
 
 ## Checks
 
-Run each PHP file under tests with PHP CLI, then run python3 package.py twice and compare SHA-256 digests. Only module runtime files, notices and documentation enter the install ZIP.
+Run each PHP file under tools/tests with PHP CLI, then run python3 tools/package.py twice and compare SHA-256 digests. Only module runtime files, notices and documentation enter the install ZIP.
 
 ## Desktop acceptance
 

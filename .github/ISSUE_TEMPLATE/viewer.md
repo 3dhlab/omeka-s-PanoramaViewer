@@ -3,7 +3,7 @@ name: Viewer problem
 about: Reproduce a display or interaction problem with a synthetic example
 ---
 
-Please keep credentials, URLs to original files, collection records, recordings and screenshots of private data out of issues. See SECURITY.md for security concerns.
+Please keep credentials, URLs to original files, collection records, recordings and screenshots of private data out of issues. See docs/SECURITY.md for security concerns.
 
 ## Environment
 
