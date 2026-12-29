@@ -1,7 +1,7 @@
 from pathlib import Path
 import hashlib, json, zipfile
-root = Path(__file__).resolve().parent
-manifest = json.loads((root/'vendor-manifest.json').read_text())
+root = Path(__file__).resolve().parents[1]
+manifest = json.loads((root/'config/vendor-manifest.json').read_text())
 expected = set()
 for row in manifest.get('files', manifest.get('assets')):
     f = root/row['path'] if 'path' in row else root/'asset/vendor'/row['file']
@@ -15,7 +15,7 @@ name = "PanoramaViewer"
 version = next(line.split('"')[1] for line in (root/'config/module.ini').read_text().splitlines() if line.startswith('version = '))
 target = root/(name+'-'+version+'.zip')
 with zipfile.ZipFile(target, 'w') as archive:
-    for key in ['Module.php','config','src','asset','vendor-manifest.json','LICENSE','README.md','CHANGELOG.md']:
+    for key in ['Module.php','config','src','asset','LICENSE','README.md','docs']:
         entry = root/key
         for f in sorted(entry.rglob('*')) if entry.is_dir() else [entry]:
             if f.is_symlink() or not f.exists():
